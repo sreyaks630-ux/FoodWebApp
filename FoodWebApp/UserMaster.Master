@@ -1,0 +1,184 @@
+﻿
+<%@ Master Language="C#" AutoEventWireup="true"
+    CodeBehind="UserMaster.master.cs"
+    Inherits="FoodWebApp.UserMaster" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>FoodWebApp</title>
+
+
+
+
+
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f7f3ed;
+            color: #3b2822;
+        }
+
+        /* Top header */
+        .topbar {
+            background-color: #3b2822;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            color: #f3b33e;
+            font-size: 27px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .welcome {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* Navigation bar */
+        .navbar {
+            background-color: #51392f;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .navbar a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            padding: 10px 16px;
+            border-radius: 6px;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background-color: #f3b33e;
+            color: #3b2822;
+        }
+
+        /* Main page content */
+        .content {
+            padding: 25px 35px;
+            min-height: 75vh;
+        }
+
+        /* Responsive design */
+        @media screen and (max-width: 600px) {
+            .topbar {
+                padding: 18px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .brand {
+                font-size: 23px;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .navbar a {
+                width: 100%;
+                text-align: center;
+            }
+
+            .content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+
+        <!-- Header -->
+        <div class="topbar">
+            <h2 class="brand">🍔 FoodWebApp</h2>
+
+            <asp:Label ID="lblUserName"
+                runat="server"
+                CssClass="welcome">
+            </asp:Label>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navbar">
+
+            <asp:HyperLink ID="lnkHome"
+                runat="server"
+                NavigateUrl="~/Login.aspx">
+                Home
+            </asp:HyperLink>
+
+            <asp:HyperLink ID="lnkMenu"
+                runat="server"
+                NavigateUrl="~/UserProfile.aspx">
+                Menu
+            </asp:HyperLink>
+
+            <%--<asp:HyperLink ID="lnkOrders"
+                runat="server"
+                NavigateUrl="~/ViewCart1.aspx">
+                My Orders
+            </asp:HyperLink>--%>
+
+            <%--<asp:HyperLink ID="lnkProfile"
+                runat="server"
+                NavigateUrl="~/UserDetails.aspx">
+                My Profile
+            </asp:HyperLink>--%>
+
+            <asp:HyperLink ID="lnkCart"
+                runat="server"
+                NavigateUrl="~/ViewCart1.aspx">
+                Cart
+            </asp:HyperLink>
+
+            <asp:HyperLink ID="lnkLogout"
+                runat="server"
+                NavigateUrl="~/Login.aspx">
+                Logout
+            </asp:HyperLink>
+
+        </div>
+
+        <!-- Child page content -->
+        <div class="content">
+            <asp:ContentPlaceHolder ID="MainContent"
+                runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+    </form>
+</body>
+</html>

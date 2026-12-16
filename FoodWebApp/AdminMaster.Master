@@ -1,0 +1,209 @@
+﻿
+<%@ Master Language="C#" AutoEventWireup="true"
+    CodeBehind="AdminMaster.Master.cs"
+    Inherits="FoodWebApp.AdminMaster" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Admin Dashboard - FoodWebApp</title>
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            color: #263247;
+        }
+
+        .main-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* LEFT SIDEBAR */
+        .sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #202b3c;
+            color: white;
+            padding: 25px 15px;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .logo span {
+            color: #ff8c42;
+        }
+
+        .menu-heading {
+            color: #9ba9bb;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 20px 12px 12px;
+        }
+
+        .nav-link {
+            display: block;
+            text-decoration: none;
+            color: #e4eaf2;
+            padding: 13px 15px;
+            margin-bottom: 7px;
+            border-radius: 7px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            background: #ff8c42;
+            color: white;
+        }
+
+        /* RIGHT CONTENT */
+        .right-section {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            background: white;
+            padding: 22px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .topbar h2 {
+            font-size: 22px;
+        }
+
+        .admin-label {
+            color: #ff8c42;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 35px 40px;
+            flex: 1;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            color: #8993a3;
+            font-size: 13px;
+        }
+
+        @media(max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .topbar {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+
+        <div class="main-container">
+
+            <!-- LEFT SIDEBAR -->
+            <div class="sidebar">
+
+                <div class="logo">
+                    Food<span>Web</span>
+                </div>
+
+                <div class="menu-heading">MAIN MENU</div>
+
+                <a href="AdminProfile.aspx" class="nav-link">
+                    🏠 Dashboard
+                </a>
+
+                <div class="menu-heading">MANAGEMENT</div>
+
+                <a href="Category.aspx" class="nav-link">
+                    📂 Add Category
+                </a>
+
+                <a href="Product.aspx" class="nav-link">
+                    🍔 Add Product
+                </a>
+
+                <a href="EditCategory.aspx" class="nav-link">
+                    ✏️ Edit Category
+                </a>
+
+                <a href="EditProduct.aspx" class="nav-link">
+                    🛍️ Edit Product
+                </a>
+
+                <a href="viewuserfeedback.aspx" class="nav-link">
+                    💬 View User Feedback
+                </a>
+
+                <a href="ViewUsers.aspx" class="nav-link">
+                    👥 Registered Users
+                </a>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="right-section">
+
+                <div class="topbar">
+                    <h2>Admin Dashboard</h2>
+                    <span class="admin-label">
+                        👤 Administrator
+                    </span>
+                </div>
+
+                <!-- PAGE CONTENT APPEARS HERE -->
+                <div class="content">
+
+                    <asp:ContentPlaceHolder
+                        ID="MainContent"
+                        runat="server">
+                    </asp:ContentPlaceHolder>
+
+                </div>
+
+                <div class="footer">
+                    © 2026 FoodWebApp | Admin Panel
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+</body>
+</html>
